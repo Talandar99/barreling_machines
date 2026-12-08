@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.2
+Date: ????
+  Changes:
+    - added startup setting "Titanium barrels only for listed fluids". When on, only hard-to-store
+      fluids get a titanium barrel. Default off, so nothing changes for existing saves.
+---------------------------------------------------------------------------------------------------
 Version: 0.3.1
 Date: 2026-11-13
   Bugfixes:

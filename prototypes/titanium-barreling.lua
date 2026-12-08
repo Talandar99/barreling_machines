@@ -285,8 +285,15 @@ local function can_process_fluids(fluids, technology, empty_barrel_item)
 end
 
 -----------------------------------------------------------------------------------------------------------------------
+local listed_fluids_only = settings.startup["barreling-machines-titanium-barrels-listed-fluids-only"].value
+
 local function process_fluid(fluid, technology, empty_barrel_item)
-	if (fluid.auto_barrel == false) and (fluid.auto_titanium_barrel ~= true) then
+	if listed_fluids_only then
+		-- Only fluids with auto_titanium_barrel = true get a titanium barrel.
+		if fluid.auto_titanium_barrel ~= true then
+			return
+		end
+	elseif (fluid.auto_barrel == false) and (fluid.auto_titanium_barrel ~= true) then
 		return
 	end
 
