@@ -79,14 +79,46 @@ data:extend({
 		order = "g",
 	},
 })
+
 require("prototypes.barreling-machines")
 
-if data.raw["technology"]["fluid-handling"] then
-	table.insert(
-		data.raw["technology"]["fluid-handling"].effects,
-		{ type = "unlock-recipe", recipe = "electric-barreling-machine" }
-	)
-end
+data:extend({
+	{
+		type = "technology",
+		name = "burner-barreling-machine",
+		icon = "__barreling_machines__/graphics/burner_barreling_machine_tech_256.png",
+		icon_size = 256,
+		prerequisites = { "automation-science-pack" },
+		effects = {
+			{ type = "unlock-recipe", recipe = "burner-barreling-machine" },
+		},
+		unit = {
+			count = 25,
+			ingredients = {
+				{ "automation-science-pack", 1 },
+			},
+			time = 10,
+		},
+	},
+	{
+		type = "technology",
+		name = "electric-barreling-machine",
+		icon = "__barreling_machines__/graphics/electric_barreling_machine_tech_256.png",
+		icon_size = 256,
+		prerequisites = { "burner-barreling-machine", "fluid-handling" },
+		effects = {
+			{ type = "unlock-recipe", recipe = "electric-barreling-machine" },
+		},
+		unit = {
+			count = 100,
+			ingredients = {
+				{ "automation-science-pack", 1 },
+				{ "logistic-science-pack", 1 },
+			},
+			time = 30,
+		},
+	},
+})
 
 data:extend({
 	{
@@ -121,9 +153,8 @@ data:extend({
 		name = "wooden-barrels",
 		icon = "__barreling_machines__/graphics/wooden-barreling/wooden_barrel_technology.png",
 		icon_size = 256,
-		prerequisites = { "automation-science-pack" },
+		prerequisites = { "burner-barreling-machine" },
 		effects = {
-			{ type = "unlock-recipe", recipe = "burner-barreling-machine" },
 			{ type = "unlock-recipe", recipe = "wooden-barrel" },
 		},
 		unit = {

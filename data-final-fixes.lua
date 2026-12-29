@@ -143,3 +143,5 @@ data.raw["item"]["wooden-barrel"].place_result = "wooden-barrel-placed"
 if data.raw["item"]["titanium-plate"] then
 	require("prototypes.titanium-barreling")
 end
+
+require("prototypes.compatibility.aegis")

@@ -559,8 +559,26 @@ if mods["diesel_engine"] then
 			results = { { type = "item", name = "diesel-barreling-machine", amount = 1 } },
 		},
 	})
-	table.insert(
-		data.raw["technology"]["diesel-engine"].effects,
-		{ type = "unlock-recipe", recipe = "diesel-barreling-machine" }
-	)
+
+	data:extend({
+		{
+			type = "technology",
+			name = "diesel-barreling-machine",
+			icon = "__barreling_machines__/graphics/diesel_barreling_machine_tech_256.png",
+			icon_size = 256,
+			prerequisites = { "burner-barreling-machine", "diesel-engine" },
+			effects = {
+				{ type = "unlock-recipe", recipe = "diesel-barreling-machine" },
+			},
+			unit = {
+				count = 500,
+				ingredients = {
+					{ "automation-science-pack", 1 },
+					{ "logistic-science-pack", 1 },
+					{ "chemical-science-pack", 1 },
+				},
+				time = 30,
+			},
+		},
+	})
 end
