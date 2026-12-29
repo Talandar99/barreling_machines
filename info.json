@@ -7,6 +7,7 @@
         "base >= 2.0",
         "? diesel_engine",
         "? lignumis",
+        "? bellicos-and-aegis",
         "! pelagos-autobarreling",
         "! TS_Pelagos_CF",
         "! TS_Diesel_Cargo_Ships_Fork",
